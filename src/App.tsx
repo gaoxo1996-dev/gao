@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  Cloud,
+  HardDrive,
   LayoutDashboard,
   Landmark,
   Plus,
@@ -48,7 +48,7 @@ const NAV_ITEMS: { key: TabKey; label: string; mobileLabel: string; icon: React.
   { key: 'overview', label: 'Tổng quan', mobileLabel: 'Tổng quan', icon: LayoutDashboard },
   { key: 'loans', label: 'Khoản vay', mobileLabel: 'Khoản vay', icon: Landmark },
   { key: 'income', label: 'Lương & Thưởng', mobileLabel: 'Thu nhập', icon: Wallet },
-  { key: 'backup', label: 'Sao lưu', mobileLabel: 'Sao lưu', icon: Cloud },
+  { key: 'backup', label: 'Sao lưu', mobileLabel: 'Sao lưu', icon: HardDrive },
 ];
 
 export default function App() {
@@ -332,7 +332,7 @@ export default function App() {
                 ? 'Quản lý các khoản đã vay'
                 : activeTab === 'income'
                 ? 'Tiền lương, Làm thêm & Thưởng'
-                : 'Sao lưu & Đồng bộ dữ liệu'}
+                : 'Lưu cục bộ & Xuất / Nhập file'}
             </h1>
             <p className="mt-0.5 text-xs text-slate-500">
               Tự động lưu trên máy · Cập nhật lúc{' '}
@@ -782,7 +782,7 @@ export default function App() {
       <ConfirmDialog
         open={Boolean(loanToDelete)}
         title={`Xóa khoản vay '${loanToDelete?.name ?? ''}'?`}
-        description="Khoản vay này sẽ bị xóa khỏi sổ nợ trên máy. Bạn có thể sao lưu lên Google Drive hoặc xuất JSON trước nếu cần."
+        description="Khoản vay này sẽ bị xóa khỏi sổ nợ trên máy. Bạn có thể xuất file sao lưu JSON trước nếu cần."
         confirmLabel="Xóa khoản vay"
         onConfirm={handleConfirmDeleteLoan}
         onCancel={() => setLoanToDelete(null)}
