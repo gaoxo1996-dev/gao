@@ -91,31 +91,31 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
     <section
       id="deferred-loans-section"
       aria-labelledby="deferred-loans-heading"
-      className="rounded-2xl border border-amber-200/80 bg-white"
+      className="overflow-hidden rounded-2xl border border-[#E6D6AE] bg-white"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-amber-100 bg-amber-50/40 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE3C4] bg-[#FBF6E8] p-5 sm:p-6">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 id="deferred-loans-heading" className="text-lg font-bold text-slate-900">
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <h2 id="deferred-loans-heading" className="text-lg font-bold text-[#3D2E10]">
               Vay người thân — Gộp lãi, trả theo đợt
             </h2>
-            <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+            <span className="text-xs font-medium text-[#856222]">
               Mục riêng · Không trừ vào lương tháng
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-[#6B5733]">
             Gốc đang giữ:{' '}
-            <span className="font-num font-semibold text-slate-900">
+            <span className="font-num font-semibold text-[#182820]">
               {formatVND(totals.totalRemainingPrincipal)}
             </span>
             <span aria-hidden="true"> · </span>
             Đã trả:{' '}
-            <span className="font-num font-semibold text-emerald-700">
+            <span className="font-num font-semibold text-[#225E44]">
               {formatVND(totals.totalPaidSoFar)}
             </span>
             <span aria-hidden="true"> · </span>
             Còn phải trả:{' '}
-            <span className="font-num font-semibold text-slate-900">
+            <span className="font-num font-semibold text-[#182820]">
               {formatVND(totals.totalPayoffNeeded)}
             </span>
           </p>
@@ -124,7 +124,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
         <button
           type="button"
           onClick={onAddDeferredLoan}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-700 whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#9A6B22] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7F571A] whitespace-nowrap shrink-0"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Thêm khoản gộp lãi</span>
@@ -133,23 +133,23 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
 
       {loans.length === 0 ? (
         <div className="px-6 py-10 text-center">
-          <p className="text-sm font-medium text-slate-700">
+          <p className="text-sm font-medium text-[#3D2E10]">
             Chưa có khoản vay người thân dạng gộp lãi, trả theo đợt nào.
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#6B5733]">
             Dùng mục riêng này cho các khoản mượn người thân tính lãi theo năm/gộp lãi tháng, trả 1–2 lần hoặc gia hạn giữ tiếp mà không trừ vào lương hàng tháng.
           </p>
           <button
             type="button"
             onClick={onAddDeferredLoan}
-            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+            className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E6D6AE] bg-[#FBF6E8] px-4 py-2 text-sm font-semibold text-[#7A5618] hover:bg-[#F5ECD4]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Thêm khoản gộp lãi đầu tiên</span>
           </button>
         </div>
       ) : (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#F0E6CC]">
           {loans.map((loan) => {
             const snap = getDeferredLoanSnapshot(loan, selectedMonth);
             const dateVal = draftDates[loan.id] ?? getDefaultDateForMonth(selectedMonth);
@@ -169,41 +169,47 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
             return (
               <article key={loan.id} className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <Users className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-                      <h3 className="text-base font-bold text-slate-900">{loan.name}</h3>
-                      {loan.lender && (
-                        <span className="text-xs font-medium text-slate-500">· {loan.lender}</span>
-                      )}
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F5E9CB] text-[#8C6119]">
+                      <Users className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">
-                      <span>
-                        {loan.compounding === 'compound'
-                          ? 'Lãi nhập gốc hàng tháng'
-                          : 'Gộp lãi theo tháng (trên gốc)'}
-                      </span>
-                      <span aria-hidden="true"> · </span>
-                      <span className="font-num">{loan.annualRate}%/năm</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>Từ {formatMonthFull(snap.startMonth)}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span
-                        className={
-                          snap.isPaidOff
-                            ? 'font-semibold text-emerald-700'
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                        <h3 className="text-base font-bold text-[#182820]">{loan.name}</h3>
+                        {loan.lender && (
+                          <span className="text-xs font-medium text-[#6B5733]">
+                            · {loan.lender}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-xs text-[#6B5733]">
+                        <span>
+                          {loan.compounding === 'compound'
+                            ? 'Lãi nhập gốc hàng tháng'
+                            : 'Gộp lãi theo tháng (trên gốc)'}
+                        </span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-num">{loan.annualRate}%/năm</span>
+                        <span aria-hidden="true"> · </span>
+                        <span>Từ {formatMonthFull(snap.startMonth)}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span
+                          className={
+                            snap.isPaidOff
+                              ? 'font-semibold text-[#225E44]'
+                              : reachedTerm
+                              ? 'font-semibold text-[#9A6B22]'
+                              : 'font-semibold text-[#3D2E10]'
+                          }
+                        >
+                          {snap.isPaidOff
+                            ? 'Đã tất toán hết'
                             : reachedTerm
-                            ? 'font-semibold text-amber-700'
-                            : 'font-semibold text-slate-700'
-                        }
-                      >
-                        {snap.isPaidOff
-                          ? 'Đã tất toán hết'
-                          : reachedTerm
-                          ? `Đến hạn ${snap.monthsElapsed} / ${snap.plannedHoldMonths} tháng`
-                          : `Đã giữ ${snap.monthsElapsed} / ${snap.plannedHoldMonths} tháng`}
-                      </span>
-                    </p>
+                            ? `Đến hạn ${snap.monthsElapsed} / ${snap.plannedHoldMonths} tháng`
+                            : `Đã giữ ${snap.monthsElapsed} / ${snap.plannedHoldMonths} tháng`}
+                        </span>
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-1.5">
@@ -211,7 +217,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                       type="button"
                       onClick={() => onEditLoan(loan)}
                       aria-label={`Sửa '${loan.name}'`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8DDBE] bg-white text-[#6B5733] transition-colors hover:bg-[#FBF6E8] hover:text-[#3D2E10]"
                     >
                       <Edit3 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -219,7 +225,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                       type="button"
                       onClick={() => onDeleteLoan(loan)}
                       aria-label={`Xóa '${loan.name}'`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8DDBE] bg-white text-[#7E6A46] transition-colors hover:border-[#EBC4BC] hover:bg-[#FDF2F0] hover:text-[#B84637]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -229,29 +235,29 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                 {/* 4 Key Metrics */}
                 <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <div>
-                    <span className="text-xs text-slate-500">Tiền gốc đang giữ</span>
-                    <p className="font-num mt-0.5 text-sm font-semibold text-slate-900">
+                    <span className="text-xs text-[#6B5733]">Tiền gốc đang giữ</span>
+                    <p className="font-num mt-0.5 text-sm font-semibold text-[#182820]">
                       {formatVND(snap.remainingPrincipal)}
                     </p>
                     {snap.remainingPrincipal < loan.principal && (
-                      <p className="font-num text-[11px] text-slate-400">
+                      <p className="font-num text-[11px] text-[#8A7856]">
                         Gốc đầu: {formatVND(loan.principal)}
                       </p>
                     )}
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#6B5733]">
                       Lãi còn chưa trả ({selectedMonthLabel})
                     </span>
                     <p
                       className={`font-num mt-0.5 text-sm font-semibold ${
-                        snap.accruedInterest > 0 ? 'text-red-600' : 'text-emerald-700'
+                        snap.accruedInterest > 0 ? 'text-[#B84637]' : 'text-[#225E44]'
                       }`}
                     >
                       {formatVND(snap.accruedInterest)}
                     </p>
                     {!snap.isPaidOff && snap.monthlyInterestEstimate > 0 && (
-                      <p className="font-num text-[11px] text-slate-400">
+                      <p className="font-num text-[11px] text-[#8A7856]">
                         {snap.accruedInterest === 0 && snap.totalInterestPaid > 0
                           ? `Tính lại từ 0 đ (+${formatCompactVND(snap.monthlyInterestEstimate)}/tháng)`
                           : `+${formatCompactVND(snap.monthlyInterestEstimate)}/tháng`}
@@ -259,22 +265,22 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                     )}
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#6B5733]">
                       Đã trả ({paymentsSorted.length} đợt)
                     </span>
-                    <p className="font-num mt-0.5 text-sm font-semibold text-emerald-700">
+                    <p className="font-num mt-0.5 text-sm font-semibold text-[#225E44]">
                       {formatVND(snap.totalPaidSoFar)}
                     </p>
                     {snap.totalPaidSoFar > 0 && (
-                      <p className="font-num text-[11px] text-slate-400">
+                      <p className="font-num text-[11px] text-[#8A7856]">
                         Gốc: {formatCompactVND(snap.totalPrincipalPaid)} · Lãi:{' '}
                         {formatCompactVND(snap.totalInterestPaid)}
                       </p>
                     )}
                   </div>
                   <div>
-                    <span className="text-xs text-slate-500">Tổng còn phải trả</span>
-                    <p className="font-num mt-0.5 text-sm font-bold text-slate-900">
+                    <span className="text-xs text-[#6B5733]">Tổng còn phải trả</span>
+                    <p className="font-num mt-0.5 text-sm font-bold text-[#182820]">
                       {formatVND(snap.totalPayoffNeeded)}
                     </p>
                   </div>
@@ -285,11 +291,11 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                   <div
                     className={`mt-4 rounded-xl border p-3.5 ${
                       reachedTerm
-                        ? 'border-amber-300 bg-amber-50/70'
-                        : 'border-slate-200 bg-slate-50/50'
+                        ? 'border-[#E6D19C] bg-[#FAF3DE]'
+                        : 'border-[#EDE2C6] bg-[#FCF9F0]'
                     }`}
                   >
-                    <p className="text-xs font-semibold text-slate-800">
+                    <p className="text-xs font-semibold text-[#3D2E10]">
                       {reachedTerm
                         ? `Đến hạn kỳ ${snap.plannedHoldMonths} tháng — Chọn phương án tiếp theo:`
                         : 'Gia hạn & xử lý kỳ hạn nhanh:'}
@@ -298,7 +304,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                       <button
                         type="button"
                         onClick={() => onExtendDeferredTerm(loan.id, 12)}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DFCFAE] bg-white px-3 py-1.5 text-xs font-semibold text-[#5C451C] hover:bg-[#F7EFE0] whitespace-nowrap"
                       >
                         <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Tiếp tục gia hạn (+12 tháng)</span>
@@ -322,7 +328,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             setDraftNotes((prev) => ({ ...prev, [loan.id]: '' }));
                             setExtendAfterPay((prev) => ({ ...prev, [loan.id]: false }));
                           }}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 whitespace-nowrap"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#9A6B22] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#7F571A] whitespace-nowrap"
                         >
                           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
@@ -346,7 +352,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                           setFormErrors((prev) => ({ ...prev, [loan.id]: '' }));
                           amountInputRefs.current[loan.id]?.focus();
                         }}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 whitespace-nowrap"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#C5DEC9] bg-[#EAF4EE] px-3 py-1.5 text-xs font-semibold text-[#1E543D] hover:bg-[#DCECE2] whitespace-nowrap"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Trả 1 phần &amp; gia hạn +12 tháng</span>
@@ -360,10 +366,10 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                   <form
                     noValidate
                     onSubmit={(e) => handleRecordPayment(e, loan)}
-                    className="mt-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                    className="mt-3 rounded-xl border border-[#E5E9E3] bg-[#F7FAF6] p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-slate-800">
+                      <span className="text-xs font-semibold text-[#182820]">
                         Ghi nhận đợt trả (trả lãi, trả 1 nửa hoặc tất toán)
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -381,7 +387,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                               }));
                               setFormErrors((prev) => ({ ...prev, [loan.id]: '' }));
                             }}
-                            className="min-h-[34px] rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs font-medium text-amber-800 hover:bg-amber-50 whitespace-nowrap"
+                            className="min-h-[34px] rounded-lg border border-[#E4D1A3] bg-[#FBF6E8] px-2.5 py-1 text-xs font-medium text-[#7A5618] hover:bg-[#F5ECD4] whitespace-nowrap"
                           >
                             Trả phần lãi ({formatCompactVND(snap.accruedInterest)})
                           </button>
@@ -399,7 +405,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             }));
                             setFormErrors((prev) => ({ ...prev, [loan.id]: '' }));
                           }}
-                          className="min-h-[34px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                          className="min-h-[34px] rounded-lg border border-[#DCE4DA] bg-white px-2.5 py-1 text-xs font-medium text-[#34493E] hover:bg-[#EFF4EE] whitespace-nowrap"
                         >
                           Trả 1 nửa ({formatCompactVND(halfPlusInterest)})
                         </button>
@@ -417,7 +423,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             setExtendAfterPay((prev) => ({ ...prev, [loan.id]: false }));
                             setFormErrors((prev) => ({ ...prev, [loan.id]: '' }));
                           }}
-                          className="min-h-[34px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                          className="min-h-[34px] rounded-lg border border-[#DCE4DA] bg-white px-2.5 py-1 text-xs font-medium text-[#34493E] hover:bg-[#EFF4EE] whitespace-nowrap"
                         >
                           Tất toán ({formatCompactVND(snap.totalPayoffNeeded)})
                         </button>
@@ -425,7 +431,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                     </div>
 
                     {err && (
-                      <p role="alert" className="mt-2 text-xs font-medium text-red-600">
+                      <p role="alert" className="mt-2 text-xs font-medium text-[#B84637]">
                         {err}
                       </p>
                     )}
@@ -434,7 +440,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                       <div className="sm:col-span-3">
                         <label
                           htmlFor={`def-date-${loan.id}`}
-                          className="block text-[11px] font-medium text-slate-600"
+                          className="block text-[11px] font-medium text-[#4A5E53]"
                         >
                           Ngày trả
                         </label>
@@ -445,7 +451,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                           onChange={(e) =>
                             setDraftDates((prev) => ({ ...prev, [loan.id]: e.target.value }))
                           }
-                          className="font-num mt-1 min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:outline-none"
+                          className="font-num mt-1 min-h-[42px] w-full rounded-xl border border-[#D4DFD7] bg-white px-3 py-1.5 text-xs font-medium text-[#182820] focus:border-[#245943] focus:outline-none"
                         />
                       </div>
 
@@ -453,12 +459,12 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                         <div className="flex items-baseline justify-between gap-1">
                           <label
                             htmlFor={`def-amount-${loan.id}`}
-                            className="block text-[11px] font-medium text-slate-600"
+                            className="block text-[11px] font-medium text-[#4A5E53]"
                           >
                             Số tiền trả (VND)
                           </label>
                           {amountNum > 0 && (
-                            <span className="font-num text-[11px] font-semibold text-emerald-700">
+                            <span className="font-num text-[11px] font-semibold text-[#225E44]">
                               {formatVND(amountNum)}
                             </span>
                           )}
@@ -478,14 +484,14 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             setFormErrors((prev) => ({ ...prev, [loan.id]: '' }));
                           }}
                           placeholder="Nhập số tiền..."
-                          className="font-num mt-1 min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                          className="font-num mt-1 min-h-[42px] w-full rounded-xl border border-[#D4DFD7] bg-white px-3 py-1.5 text-xs font-semibold text-[#182820] placeholder:text-[#899B91] focus:border-[#245943] focus:outline-none"
                         />
                       </div>
 
                       <div className="sm:col-span-3">
                         <label
                           htmlFor={`def-note-${loan.id}`}
-                          className="block text-[11px] font-medium text-slate-600"
+                          className="block text-[11px] font-medium text-[#4A5E53]"
                         >
                           Ghi chú đợt trả
                         </label>
@@ -497,14 +503,14 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             setDraftNotes((prev) => ({ ...prev, [loan.id]: e.target.value }))
                           }
                           placeholder="Ví dụ: Trả lãi đợt 1"
-                          className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                          className="mt-1 min-h-[42px] w-full rounded-xl border border-[#D4DFD7] bg-white px-3 py-1.5 text-xs text-[#182820] placeholder:text-[#899B91] focus:border-[#245943] focus:outline-none"
                         />
                       </div>
 
                       <div className="flex items-end sm:col-span-2">
                         <button
                           type="submit"
-                          className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap"
+                          className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#245943] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1B4735] whitespace-nowrap"
                         >
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{isExtendChecked ? 'Lưu & +12th' : 'Lưu đợt trả'}</span>
@@ -512,7 +518,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                       </div>
                     </div>
 
-                    <label className="mt-2.5 flex min-h-[32px] cursor-pointer items-center gap-2 text-xs text-slate-600">
+                    <label className="mt-2.5 flex min-h-[32px] cursor-pointer items-center gap-2 text-xs text-[#4A5E53]">
                       <input
                         type="checkbox"
                         checked={isExtendChecked}
@@ -522,7 +528,7 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
                             [loan.id]: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                        className="h-4 w-4 rounded border-[#C6D4C9] text-[#245943] focus:ring-[#245943]"
                       />
                       <span>Đồng thời gia hạn thêm 12 tháng sau khi lưu đợt trả này</span>
                     </label>
@@ -531,35 +537,35 @@ export const DeferredLoansSection: React.FC<DeferredLoansSectionProps> = ({
 
                 {/* Payment History Ledger */}
                 {paymentsSorted.length > 0 && (
-                  <div className="mt-4 rounded-xl border border-slate-200">
-                    <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700">
-                      <Receipt className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                  <div className="mt-4 overflow-hidden rounded-xl border border-[#E5DEC9]">
+                    <div className="flex items-center gap-2 border-b border-[#EFE6CE] bg-[#FBF8F0] px-3.5 py-2 text-xs font-semibold text-[#5C451C]">
+                      <Receipt className="h-3.5 w-3.5 text-[#8C6119]" aria-hidden="true" />
                       <span>Lịch sử các đợt đã trả ({paymentsSorted.length})</span>
                     </div>
-                    <ul className="divide-y divide-slate-100">
+                    <ul className="divide-y divide-[#F2ECDA]">
                       {paymentsSorted.map((p) => (
                         <li
                           key={p.id}
                           className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs"
                         >
                           <div className="min-w-0">
-                            <span className="font-num font-semibold text-slate-800">
+                            <span className="font-num font-semibold text-[#182820]">
                               {formatDateVN(p.date)}
                             </span>
-                            <span className="text-slate-500">
+                            <span className="text-[#6B5733]">
                               {' · '}
                               {p.note || 'Đợt thanh toán'}
                             </span>
                           </div>
                           <div className="flex items-center gap-2.5 shrink-0">
-                            <span className="font-num font-bold text-emerald-700">
+                            <span className="font-num font-bold text-[#225E44]">
                               {formatVND(p.amount)}
                             </span>
                             <button
                               type="button"
                               onClick={() => onDeleteDeferredPayment(loan.id, p.id)}
                               aria-label={`Xóa đợt trả ngày ${formatDateVN(p.date)}`}
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600"
+                              className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8A7856] hover:bg-[#FDF2F0] hover:text-[#B84637]"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>

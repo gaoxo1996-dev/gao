@@ -129,115 +129,129 @@ export const BackupSection: React.FC<BackupSectionProps> = ({
 
   return (
     <section aria-labelledby="backup-heading" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      {/* Export / Import File Backup Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex items-center gap-2.5">
-          <FileJson className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-          <h2 id="backup-heading" className="text-lg font-bold text-slate-900">
-            Xuất &amp; Nhập file sao lưu
-          </h2>
-        </div>
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          Xuất toàn bộ sổ nợ, lương và thưởng ra tệp <span className="font-semibold text-slate-700">.json</span> để gửi qua Zalo, lưu trong máy hoặc chuyển sang điện thoại khác — không cần đăng nhập tài khoản nào.
-        </p>
-
-        {statusMessage && (
-          <div
-            role="status"
-            className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800"
-          >
-            {statusMessage}
+      {/* Export / Import File Backup Card — Meadow Sage */}
+      <div className="overflow-hidden rounded-2xl border border-[#CCE2D4] bg-white">
+        <div className="border-b border-[#DFF0E5] bg-[#EFF7F2] px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DDF0E4] text-[#245943]">
+              <FileJson className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 id="backup-heading" className="text-lg font-bold text-[#1A3528]">
+              Xuất &amp; Nhập file sao lưu
+            </h2>
           </div>
-        )}
-
-        {errorMessage && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
-          >
-            {errorMessage}
-          </div>
-        )}
-
-        <div className="mt-5 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Xuất file sao lưu (.json)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-          >
-            <FileUp className="h-4 w-4" aria-hidden="true" />
-            <span>Nhập từ file (.json)</span>
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            onChange={handleFileImport}
-            className="hidden"
-            aria-label="Chọn tệp sao lưu JSON"
-          />
+          <p className="mt-1.5 text-xs leading-relaxed text-[#4C6859]">
+            Xuất toàn bộ sổ nợ, lương và thưởng ra tệp <span className="font-semibold text-[#1A3528]">.json</span> để gửi qua Zalo, lưu trong máy hoặc chuyển sang điện thoại khác — không cần đăng nhập tài khoản nào.
+          </p>
         </div>
 
-        <p className="mt-4 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-500">
-          Mẹo đổi điện thoại: Bấm <strong className="text-slate-700">Xuất file sao lưu</strong> ở máy cũ → gửi tệp qua Zalo/AirDrop sang máy mới → mở app bấm <strong className="text-slate-700">Nhập từ file</strong> là xong ngay.
-        </p>
+        <div className="p-5 sm:p-6">
+          {statusMessage && (
+            <div
+              role="status"
+              className="mb-4 rounded-xl border border-[#BBDAC6] bg-[#EBF6EF] px-3.5 py-2.5 text-xs font-medium text-[#1D543C]"
+            >
+              {statusMessage}
+            </div>
+          )}
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="mb-4 rounded-xl border border-[#EBC4BC] bg-[#FDF2F0] px-3.5 py-2.5 text-xs font-medium text-[#9B3426]"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#245943] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1B4735]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Xuất file sao lưu (.json)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D4DFD7] bg-white px-4 py-2 text-sm font-semibold text-[#2E4237] transition-colors hover:bg-[#F3F6F2]"
+            >
+              <FileUp className="h-4 w-4" aria-hidden="true" />
+              <span>Nhập từ file (.json)</span>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleFileImport}
+              className="hidden"
+              aria-label="Chọn tệp sao lưu JSON"
+            />
+          </div>
+
+          <p className="mt-4 border-t border-[#EAF0E8] pt-3.5 text-xs leading-relaxed text-[#55685E]">
+            Mẹo đổi điện thoại: Bấm <strong className="text-[#182820]">Xuất file sao lưu</strong> ở máy cũ → gửi tệp qua Zalo/AirDrop sang máy mới → mở app bấm <strong className="text-[#182820]">Nhập từ file</strong> là xong ngay.
+          </p>
+        </div>
       </div>
 
-      {/* Local Storage Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex items-center gap-2.5">
-          <HardDrive className="h-5 w-5 text-slate-700" aria-hidden="true" />
-          <h2 className="text-lg font-bold text-slate-900">Lưu trữ cục bộ trên máy</h2>
-        </div>
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          Tất cả khoản vay, ngày đã trả, lương cứng, việc làm thêm và thưởng đều tự động lưu ngay vào bộ nhớ thiết bị khi bạn nhập — dùng hoàn toàn offline, không gửi dữ liệu lên máy chủ ngoài.
-        </p>
-
-        <div className="mt-4 grid grid-cols-3 gap-3 border-y border-slate-100 py-3.5 text-xs">
-          <div>
-            <span className="text-slate-500">Khoản vay</span>
-            <p className="font-num mt-0.5 text-sm font-bold text-slate-900">{state.loans.length}</p>
+      {/* Local Storage Card — Misty River Stone */}
+      <div className="overflow-hidden rounded-2xl border border-[#D3E2EB] bg-white">
+        <div className="border-b border-[#E1ECF2] bg-[#EFF5F8] px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DEEBF2] text-[#355B70]">
+              <HardDrive className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 className="text-lg font-bold text-[#1A3240]">Lưu trữ cục bộ trên máy</h2>
           </div>
-          <div>
-            <span className="text-slate-500">Thu nhập ngoài</span>
-            <p className="font-num mt-0.5 text-sm font-bold text-slate-900">
-              {state.extraIncomes.length}
-            </p>
-          </div>
-          <div>
-            <span className="text-slate-500">Lưu gần nhất</span>
-            <p className="font-num mt-0.5 text-xs font-semibold text-slate-700">
-              {formattedUpdatedAt}
-            </p>
-          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#4C6878]">
+            Tất cả khoản vay, ngày đã trả, lương cứng, việc làm thêm và thưởng đều tự động lưu ngay vào bộ nhớ thiết bị khi bạn nhập — dùng hoàn toàn offline, không gửi dữ liệu lên máy chủ ngoài.
+          </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setPendingAction({ type: 'reset_empty' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Xóa hết để nhập sổ mới</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPendingAction({ type: 'reset_seed' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Nạp dữ liệu mẫu</span>
-          </button>
+        <div className="p-5 sm:p-6">
+          <div className="grid grid-cols-3 gap-3 border-b border-[#E8EFF3] pb-4 text-xs">
+            <div>
+              <span className="text-[#55685E]">Khoản vay</span>
+              <p className="font-num mt-0.5 text-sm font-bold text-[#182820]">
+                {state.loans.length}
+              </p>
+            </div>
+            <div>
+              <span className="text-[#55685E]">Thu nhập ngoài</span>
+              <p className="font-num mt-0.5 text-sm font-bold text-[#182820]">
+                {state.extraIncomes.length}
+              </p>
+            </div>
+            <div>
+              <span className="text-[#55685E]">Lưu gần nhất</span>
+              <p className="font-num mt-0.5 text-xs font-semibold text-[#34493E]">
+                {formattedUpdatedAt}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setPendingAction({ type: 'reset_empty' })}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#EBC4BC] bg-white px-3.5 py-2 text-xs font-medium text-[#B84637] transition-colors hover:bg-[#FDF2F0]"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Xóa hết để nhập sổ mới</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPendingAction({ type: 'reset_seed' })}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4DFD7] bg-white px-3.5 py-2 text-xs font-medium text-[#34493E] transition-colors hover:bg-[#F3F6F2]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Nạp dữ liệu mẫu</span>
+            </button>
+          </div>
         </div>
       </div>
 

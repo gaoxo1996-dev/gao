@@ -265,15 +265,15 @@ export default function App() {
       : 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20 text-slate-900 md:pb-12">
+    <div className="min-h-screen bg-[#F3F6F2] pb-20 text-[#182820] md:pb-12">
       {/* Top Bar: 3-Zone Contract on Desktop, Compact Bar on Mobile */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#DCE4DA] bg-[#FAFBF9]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[52px] max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16">
           {/* Zone 1: Single Brand Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className="font-display text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-emerald-600"
+            className="font-display text-lg font-extrabold tracking-tight text-[#1A3528] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#245943]"
           >
             Sổ Nợ &amp; Lương
           </button>
@@ -290,13 +290,13 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'text-emerald-800 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'text-[#1E543D] font-semibold'
+                      : 'text-[#55685E] hover:text-[#182820]'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-emerald-700" />
+                    <span className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-[#245943]" />
                   )}
                 </button>
               );
@@ -312,7 +312,7 @@ export default function App() {
                 setLoanModalDefaultKind('installment');
                 setLoanModalOpen(true);
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 whitespace-nowrap shrink-0 sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#245943] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1B4735] whitespace-nowrap shrink-0 sm:px-4 sm:text-sm"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Thêm khoản vay</span>
@@ -325,7 +325,7 @@ export default function App() {
         {/* Workspace Toolbar: Month Selector & Install / Save Indicator */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="text-xl font-bold tracking-tight text-[#182820] sm:text-2xl">
               {activeTab === 'overview'
                 ? 'Tổng quan tài chính & Trả nợ'
                 : activeTab === 'loans'
@@ -334,7 +334,7 @@ export default function App() {
                 ? 'Tiền lương, Làm thêm & Thưởng'
                 : 'Lưu cục bộ & Xuất / Nhập file'}
             </h1>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-[#55685E]">
               Tự động lưu trên máy · Cập nhật lúc{' '}
               <span className="font-num">
                 {new Date(state.updatedAt).toLocaleTimeString('vi-VN', {
@@ -353,28 +353,28 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setSelectedMonth(currentMonth)}
-                    className="min-h-[38px] rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 whitespace-nowrap"
+                    className="min-h-[38px] rounded-xl border border-[#C6DEC9] bg-[#EAF4EE] px-3 py-1.5 text-xs font-semibold text-[#1E543D] hover:bg-[#DCECE2] whitespace-nowrap"
                   >
                     Tháng này
                   </button>
                 )}
-                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-1">
+                <div className="inline-flex items-center rounded-xl border border-[#DCE4DA] bg-white p-1">
                   <button
                     type="button"
                     onClick={() => setSelectedMonth((m) => addMonths(m, -1))}
                     aria-label="Tháng trước"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4D6156] hover:bg-[#F1F5F0]"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <span className="font-num min-w-[110px] px-2 text-center text-xs font-semibold text-slate-900 whitespace-nowrap">
+                  <span className="font-num min-w-[110px] px-2 text-center text-xs font-semibold text-[#182820] whitespace-nowrap">
                     {formatMonthFull(selectedMonth)}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedMonth((m) => addMonths(m, 1))}
                     aria-label="Tháng sau"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#4D6156] hover:bg-[#F1F5F0]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -387,65 +387,67 @@ export default function App() {
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
           <>
-            {/* 4-Column KPI Summary Strip */}
+            {/* 4-Column KPI Summary Strip — Distinct Soft Nature Tones */}
             <section
               aria-label="Tóm tắt số liệu tháng"
               className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
             >
-              {/* Card 1: Total Loan & Remaining Principal */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5">
-                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Dư nợ gốc còn lại</p>
-                <p className="font-num mt-1 text-base font-bold text-slate-900 sm:mt-1.5 sm:text-2xl">
+              {/* Card 1: Total Loan & Remaining Principal — Misty River Stone */}
+              <div className="rounded-2xl border border-[#D3E2EB] bg-[#EFF5F8] p-3.5 sm:p-5">
+                <p className="text-[11px] font-semibold text-[#355B70] sm:text-xs">
+                  Dư nợ gốc còn lại
+                </p>
+                <p className="font-num mt-1 text-base font-bold text-[#182820] sm:mt-1.5 sm:text-2xl">
                   {formatVND(loanTotals.totalRemainingPrincipal)}
                 </p>
-                <p className="mt-1.5 text-[11px] text-slate-500 sm:mt-2 sm:text-xs">
+                <p className="mt-1.5 text-[11px] text-[#4C6878] sm:mt-2 sm:text-xs">
                   Tổng vay:{' '}
-                  <span className="font-num font-medium text-slate-700">
+                  <span className="font-num font-semibold text-[#284759]">
                     {formatVND(loanTotals.totalOriginalPrincipal)}
                   </span>
                 </p>
               </div>
 
-              {/* Card 2: Monthly Loan Obligation (Strictly money due this month) */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5">
-                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+              {/* Card 2: Monthly Loan Obligation — Soft Blossom Clay */}
+              <div className="rounded-2xl border border-[#EED5CF] bg-[#FCF3F1] p-3.5 sm:p-5">
+                <p className="text-[11px] font-semibold text-[#94483A] sm:text-xs">
                   Phải trả ({formatMonthFull(selectedMonth)})
                 </p>
-                <p className="font-num mt-1 text-base font-bold text-slate-900 sm:mt-1.5 sm:text-2xl">
+                <p className="font-num mt-1 text-base font-bold text-[#182820] sm:mt-1.5 sm:text-2xl">
                   {formatVND(selectedCashflow.totalLoanPayment)}
                 </p>
-                <p className="mt-1.5 text-[11px] text-slate-500 sm:mt-2 sm:text-xs">
+                <p className="mt-1.5 text-[11px] text-[#7D5048] sm:mt-2 sm:text-xs">
                   {loanTotals.dueCountInTargetMonth > 0 &&
                   loanTotals.totalCurrentMonthUnpaid === 0 ? (
                     <>
                       Lãi:{' '}
-                      <span className="font-num font-semibold text-red-600">
+                      <span className="font-num font-semibold text-[#B84637]">
                         {formatVND(selectedCashflow.totalLoanInterest)}
                       </span>
                       <span aria-hidden="true"> · </span>
-                      <span className="font-semibold text-emerald-700">Đã đóng đủ tháng này</span>
+                      <span className="font-semibold text-[#225E44]">Đã đóng đủ tháng này</span>
                     </>
                   ) : loanTotals.paidCountInTargetMonth > 0 ? (
                     <>
                       Còn đóng:{' '}
-                      <span className="font-num font-semibold text-slate-800">
+                      <span className="font-num font-semibold text-[#182820]">
                         {formatVND(loanTotals.totalCurrentMonthUnpaid)}
                       </span>
                       <span aria-hidden="true"> · </span>
                       Lãi:{' '}
-                      <span className="font-num font-semibold text-red-600">
+                      <span className="font-num font-semibold text-[#B84637]">
                         {formatVND(selectedCashflow.totalLoanInterest)}
                       </span>
                     </>
                   ) : (
                     <>
                       Gốc:{' '}
-                      <span className="font-num font-medium text-slate-700">
+                      <span className="font-num font-semibold text-[#5E3E37]">
                         {formatVND(selectedCashflow.totalLoanPrincipal)}
                       </span>
                       <span aria-hidden="true"> · </span>
                       Lãi:{' '}
-                      <span className="font-num font-semibold text-red-600">
+                      <span className="font-num font-semibold text-[#B84637]">
                         {formatVND(selectedCashflow.totalLoanInterest)}
                       </span>
                     </>
@@ -453,38 +455,38 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Card 3: Monthly Income (Salary + Side Job + Bonus) */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5">
-                <p className="text-[11px] font-medium text-slate-500 sm:text-xs">
+              {/* Card 3: Monthly Income — Morning Meadow Sage */}
+              <div className="rounded-2xl border border-[#CCE2D4] bg-[#EFF7F2] p-3.5 sm:p-5">
+                <p className="text-[11px] font-semibold text-[#266146] sm:text-xs">
                   Thu nhập ({formatMonthFull(selectedMonth)})
                 </p>
-                <p className="font-num mt-1 text-base font-bold text-emerald-700 sm:mt-1.5 sm:text-2xl">
+                <p className="font-num mt-1 text-base font-bold text-[#1D5A3E] sm:mt-1.5 sm:text-2xl">
                   {formatVND(selectedCashflow.totalIncome)}
                 </p>
-                <p className="mt-1.5 text-[11px] text-slate-500 sm:mt-2 sm:text-xs">
+                <p className="mt-1.5 text-[11px] text-[#456B57] sm:mt-2 sm:text-xs">
                   Lương:{' '}
-                  <span className="font-num font-medium text-slate-700">
+                  <span className="font-num font-semibold text-[#244E3A]">
                     {formatVND(selectedCashflow.baseSalary)}
                   </span>
                   <span aria-hidden="true"> · </span>
                   Thêm:{' '}
-                  <span className="font-num font-medium text-slate-700">
+                  <span className="font-num font-semibold text-[#244E3A]">
                     {formatVND(selectedCashflow.sideJobIncome + selectedCashflow.bonusIncome)}
                   </span>
                 </p>
               </div>
 
-              {/* Card 4: Surplus or Shortfall */}
+              {/* Card 4: Surplus (Eucalyptus Mint) or Shortfall (Autumn Terracotta) */}
               <div
                 className={`rounded-2xl border p-3.5 sm:p-5 ${
                   selectedCashflow.netBalance >= 0
-                    ? 'border-emerald-200 bg-emerald-50/60'
-                    : 'border-red-200 bg-red-50/70'
+                    ? 'border-[#B4DAC2] bg-[#E2F2E8]'
+                    : 'border-[#E8C0B8] bg-[#FCEBE7]'
                 }`}
               >
                 <p
                   className={`text-[11px] font-semibold sm:text-xs ${
-                    selectedCashflow.netBalance >= 0 ? 'text-emerald-800' : 'text-red-700'
+                    selectedCashflow.netBalance >= 0 ? 'text-[#1E593D]' : 'text-[#9B3426]'
                   }`}
                 >
                   {selectedCashflow.netBalance >= 0
@@ -493,7 +495,7 @@ export default function App() {
                 </p>
                 <p
                   className={`font-num mt-1 text-base font-bold sm:mt-1.5 sm:text-2xl ${
-                    selectedCashflow.netBalance >= 0 ? 'text-emerald-900' : 'text-red-700'
+                    selectedCashflow.netBalance >= 0 ? 'text-[#14472F]' : 'text-[#9B3426]'
                   }`}
                 >
                   {selectedCashflow.netBalance >= 0 ? '+' : ''}
@@ -501,7 +503,7 @@ export default function App() {
                 </p>
                 <p
                   className={`mt-1.5 text-[11px] sm:mt-2 sm:text-xs ${
-                    selectedCashflow.netBalance >= 0 ? 'text-emerald-800/80' : 'text-red-700/80'
+                    selectedCashflow.netBalance >= 0 ? 'text-[#285E44]' : 'text-[#8D3B30]'
                   }`}
                 >
                   Nợ chiếm{' '}
@@ -510,17 +512,17 @@ export default function App() {
               </div>
             </section>
 
-            {/* Separate Non-Monthly-Deducted Debt Summary on Overview */}
+            {/* Separate Non-Monthly-Deducted Debt Summary — Sunlit Oat & Honey Linen */}
             <section
               aria-label="Nợ mục riêng không trừ vào lương tháng"
-              className="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 sm:p-5"
+              className="rounded-2xl border border-[#E6D6AE] bg-[#FBF6E8] p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-slate-900">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <h2 className="text-sm font-bold text-[#3D2E10]">
                     Nợ mục riêng (Không tính vào trả nợ tháng)
                   </h2>
-                  <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                  <span className="text-xs font-medium text-[#856222]">
                     Chưa cần trả hàng tháng · {deferredTotals.deferredCount} khoản
                   </span>
                 </div>
@@ -534,44 +536,44 @@ export default function App() {
                       setActiveTab('loans');
                     }
                   }}
-                  className="text-xs font-semibold text-amber-900 underline hover:text-amber-950"
+                  className="text-xs font-semibold text-[#7A5618] underline decoration-[#C7A45E] underline-offset-2 hover:text-[#573B0D]"
                 >
                   Xem &amp; xử lý đợt trả
                 </button>
               </div>
 
               {deferredSnapshots.length === 0 ? (
-                <p className="mt-2 text-xs text-slate-600">
+                <p className="mt-2 text-xs text-[#6B5733]">
                   Chưa có khoản vay người thân gộp lãi nào. Bạn có thể thêm ở mục bên dưới mà không bị trừ vào lương tháng.
                 </p>
               ) : (
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-xl border border-amber-100 bg-white p-3">
-                    <p className="text-[11px] font-medium text-slate-500">Số tháng đã vay</p>
-                    <p className="font-num mt-0.5 text-sm font-bold text-slate-900">
+                  <div className="rounded-xl border border-[#EFE3C4] bg-white/95 p-3">
+                    <p className="text-[11px] font-medium text-[#7B653B]">Số tháng đã vay</p>
+                    <p className="font-num mt-0.5 text-sm font-bold text-[#182820]">
                       {deferredSnapshots
                         .map((s) => `${s.monthsElapsed}/${s.plannedHoldMonths} th`)
                         .join(' · ')}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-amber-100 bg-white p-3">
-                    <p className="text-[11px] font-medium text-slate-500">Đã trả các đợt</p>
-                    <p className="font-num mt-0.5 text-sm font-bold text-emerald-700">
+                  <div className="rounded-xl border border-[#EFE3C4] bg-white/95 p-3">
+                    <p className="text-[11px] font-medium text-[#7B653B]">Đã trả các đợt</p>
+                    <p className="font-num mt-0.5 text-sm font-bold text-[#225E44]">
                       {formatVND(deferredTotals.totalPaidSoFar)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-amber-100 bg-white p-3">
-                    <p className="text-[11px] font-medium text-slate-500">Gốc &amp; Lãi gộp</p>
-                    <p className="font-num mt-0.5 text-xs font-semibold text-slate-800">
+                  <div className="rounded-xl border border-[#EFE3C4] bg-white/95 p-3">
+                    <p className="text-[11px] font-medium text-[#7B653B]">Gốc &amp; Lãi gộp</p>
+                    <p className="font-num mt-0.5 text-xs font-semibold text-[#2E3D34]">
                       Gốc {formatCompactVND(deferredTotals.totalRemainingPrincipal)} · Lãi{' '}
-                      <span className="text-red-600">
+                      <span className="text-[#B84637]">
                         {formatCompactVND(deferredTotals.totalAccruedInterest)}
                       </span>
                     </p>
                   </div>
-                  <div className="rounded-xl border border-amber-100 bg-white p-3">
-                    <p className="text-[11px] font-medium text-slate-500">Tổng còn phải trả</p>
-                    <p className="font-num mt-0.5 text-sm font-bold text-slate-900">
+                  <div className="rounded-xl border border-[#EFE3C4] bg-white/95 p-3">
+                    <p className="text-[11px] font-medium text-[#7B653B]">Tổng còn phải trả</p>
+                    <p className="font-num mt-0.5 text-sm font-bold text-[#182820]">
                       {formatVND(deferredTotals.totalPayoffNeeded)}
                     </p>
                   </div>
@@ -589,14 +591,14 @@ export default function App() {
               deferredPaidSoFar={deferredTotals.totalPaidSoFar}
             />
 
-            {/* Quick Salary Adjust + Active Loans */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            {/* Quick Salary Adjust — Soft Meadow Sage Strip */}
+            <div className="rounded-2xl border border-[#CFE3D6] bg-[#F5FAF6] p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-[#1A3528]">
                     Cập nhật nhanh lương hàng tháng
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[#4C6859]">
                     Nhập lương cứng để xem ngay số tiền dư hoặc thiếu sau khi trả nợ.
                   </p>
                 </div>
@@ -615,16 +617,16 @@ export default function App() {
                       onChange={(e) =>
                         handleChangeBaseSalary(Math.max(0, Number(e.target.value) || 0))
                       }
-                      className="font-num min-h-[44px] w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-emerald-600 focus:outline-none"
+                      className="font-num min-h-[44px] w-full rounded-xl border border-[#C6DEC9] bg-white px-3.5 py-2 text-sm font-semibold text-[#182820] focus:border-[#245943] focus:outline-none"
                     />
                   </div>
-                  <span className="font-num text-xs font-semibold text-emerald-700 whitespace-nowrap">
+                  <span className="font-num text-xs font-semibold text-[#1E5A3F] whitespace-nowrap">
                     {formatVND(state.baseMonthlySalary)}
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('income')}
-                    className="min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                    className="min-h-[44px] rounded-xl border border-[#C6DEC9] bg-white px-4 py-2 text-xs font-semibold text-[#1F4E3A] transition-colors hover:bg-[#EAF4EE] whitespace-nowrap"
                   >
                     Thêm làm thêm / Thưởng Tết
                   </button>
@@ -741,7 +743,7 @@ export default function App() {
       {/* Mobile Fixed Bottom Navigation Bar (<= 60px) */}
       <nav
         aria-label="Thanh điều hướng di động"
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#DCE4DA] bg-[#FAFBF9]/95 backdrop-blur-md pb-safe md:hidden"
       >
         <div className="grid h-[60px] grid-cols-4 items-center">
           {NAV_ITEMS.map((item) => {
@@ -754,7 +756,7 @@ export default function App() {
                 onClick={() => setActiveTab(item.key)}
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-                  active ? 'text-emerald-700 font-semibold' : 'text-slate-500'
+                  active ? 'text-[#245943] font-semibold' : 'text-[#62756B]'
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />

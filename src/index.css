@@ -5,12 +5,20 @@
     --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --nature-canvas: #f3f6f2;
+    --nature-surface: #ffffff;
+    --nature-ink: #182820;
+    --nature-muted: #55685e;
+    --nature-border: #dce4da;
+    --nature-pine: #245943;
+    --nature-pine-hover: #1b4735;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--nature-canvas);
+    color: var(--nature-ink);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -27,4 +35,3 @@
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-

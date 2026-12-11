@@ -24,6 +24,9 @@ interface InteractiveDonutProps {
   centerLabel: string;
   slices: DonutSlice[];
   ariaLabel: string;
+  cardBorderClass: string;
+  headerBgClass: string;
+  headerBorderClass: string;
 }
 
 const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
@@ -32,6 +35,9 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
   centerLabel,
   slices,
   ariaLabel,
+  cardBorderClass,
+  headerBgClass,
+  headerBorderClass,
 }) => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const total = slices.reduce((sum, s) => sum + Math.max(0, s.value), 0);
@@ -47,13 +53,13 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
   let cumulativeFraction = 0;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-      <div>
-        <h2 className="text-base font-bold text-slate-900">{title}</h2>
-        <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+    <div className={`overflow-hidden rounded-2xl border bg-white ${cardBorderClass}`}>
+      <div className={`border-b px-5 py-4 sm:px-6 ${headerBgClass} ${headerBorderClass}`}>
+        <h2 className="text-base font-bold text-[#182820]">{title}</h2>
+        <p className="mt-0.5 text-xs text-[#55685E]">{subtitle}</p>
       </div>
 
-      <div className="mt-5 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-center gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
         {/* Circular Donut SVG */}
         <div className="relative h-[180px] w-[180px] shrink-0">
           <svg
@@ -67,7 +73,7 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
               cy={cy}
               r={radius}
               fill="none"
-              stroke="#F1F5F9"
+              stroke="#EAF0E8"
               strokeWidth={24}
             />
             {total > 0 &&
@@ -101,14 +107,14 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
 
           {/* Center Readout */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-            <span className="line-clamp-2 text-[11px] font-medium text-slate-500">
+            <span className="line-clamp-2 text-[11px] font-medium text-[#55685E]">
               {activeSlice ? activeSlice.label : centerLabel}
             </span>
-            <span className="font-num mt-0.5 text-sm font-extrabold text-slate-900">
+            <span className="font-num mt-0.5 text-sm font-extrabold text-[#182820]">
               {activeSlice ? formatCompactVND(activeSlice.value) : formatCompactVND(total)}
             </span>
             {activeSlice && total > 0 && (
-              <span className="font-num text-[11px] font-semibold text-slate-600">
+              <span className="font-num text-[11px] font-semibold text-[#4A5E53]">
                 {Math.round((activeSlice.value / total) * 100)}%
               </span>
             )}
@@ -128,7 +134,7 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
                   onMouseLeave={() => setActiveId(null)}
                   onClick={() => setActiveId((prev) => (prev === slice.id ? null : slice.id))}
                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors ${
-                    isActive ? 'bg-slate-100' : 'hover:bg-slate-50'
+                    isActive ? 'bg-[#EDF3EC]' : 'hover:bg-[#F5F8F4]'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2">
@@ -136,13 +142,13 @@ const InteractiveDonutChart: React.FC<InteractiveDonutProps> = ({
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: slice.color }}
                     />
-                    <span className="truncate font-medium text-slate-700">{slice.label}</span>
+                    <span className="truncate font-medium text-[#34493E]">{slice.label}</span>
                   </span>
                   <span className="font-num flex items-baseline gap-1.5 shrink-0">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-[#182820]">
                       {formatVND(slice.value)}
                     </span>
-                    <span className="w-9 text-right text-[11px] text-slate-500">({pct}%)</span>
+                    <span className="w-9 text-right text-[11px] text-[#5B7065]">({pct}%)</span>
                   </span>
                 </button>
               </li>
@@ -164,16 +170,17 @@ export const FinanceCharts: React.FC<FinanceChartsProps> = ({
 }) => {
   const monthLabel = formatMonthFull(selectedMonth);
 
+  // Soft Nature Donut Palette: Forest Pine, River Stream, Sunlit Marigold, Clay Rose, Wisteria Mist
   const cashflowAndDebtSlices: DonutSlice[] = [
-    { id: 'salary', label: 'Mục lương', value: cashflow.baseSalary, color: '#059669' },
-    { id: 'side_job', label: 'Làm thêm', value: cashflow.sideJobIncome, color: '#0EA5E9' },
-    { id: 'bonus', label: 'Mục thưởng', value: cashflow.bonusIncome, color: '#F59E0B' },
-    { id: 'pay_month', label: 'Mục trả tháng này', value: cashflow.totalLoanPayment, color: '#DC2626' },
+    { id: 'salary', label: 'Mục lương', value: cashflow.baseSalary, color: '#2E7D5B' },
+    { id: 'side_job', label: 'Làm thêm', value: cashflow.sideJobIncome, color: '#2B8A9E' },
+    { id: 'bonus', label: 'Mục thưởng', value: cashflow.bonusIncome, color: '#D4952A' },
+    { id: 'pay_month', label: 'Mục trả tháng này', value: cashflow.totalLoanPayment, color: '#C85A4A' },
     {
       id: 'not_due',
       label: 'Mục chưa cần trả',
       value: deferredPayoffTotal,
-      color: '#7C3AED',
+      color: '#7E6FA1',
     },
   ];
 
@@ -184,24 +191,24 @@ export const FinanceCharts: React.FC<FinanceChartsProps> = ({
   );
 
   const debtBreakdownSlices: DonutSlice[] = [
-    { id: 'paid', label: 'Đã trả', value: totalPaidCombined, color: '#059669' },
+    { id: 'paid', label: 'Đã trả', value: totalPaidCombined, color: '#2E7D5B' },
     {
       id: 'due_now',
       label: 'Mục trả tháng này',
       value: cashflow.totalLoanPayment,
-      color: '#DC2626',
+      color: '#C85A4A',
     },
     {
       id: 'monthly_left',
       label: 'Dư nợ trả hàng tháng còn lại',
       value: remainingMonthlyAfterThisMonth,
-      color: '#334155',
+      color: '#4A6572',
     },
     {
       id: 'deferred_not_due',
       label: 'Mục chưa cần trả (Gộp lãi)',
       value: deferredPayoffTotal,
-      color: '#D97706',
+      color: '#C98A2C',
     },
   ];
 
@@ -216,6 +223,9 @@ export const FinanceCharts: React.FC<FinanceChartsProps> = ({
         centerLabel="Tổng cơ cấu"
         slices={cashflowAndDebtSlices}
         ariaLabel="Biểu đồ tròn cơ cấu lương, thưởng, làm thêm, mục trả và mục chưa cần trả"
+        cardBorderClass="border-[#D2E3D8]"
+        headerBgClass="bg-[#F3F9F5]"
+        headerBorderClass="border-[#E0EDE5]"
       />
 
       <InteractiveDonutChart
@@ -224,6 +234,9 @@ export const FinanceCharts: React.FC<FinanceChartsProps> = ({
         centerLabel="Tổng nợ & đã trả"
         slices={debtBreakdownSlices}
         ariaLabel="Biểu đồ tròn tiến độ đã trả, phải trả tháng này và dư nợ còn lại"
+        cardBorderClass="border-[#D4E2EB]"
+        headerBgClass="bg-[#F2F7FA]"
+        headerBorderClass="border-[#E1ECF2]"
       />
     </section>
   );

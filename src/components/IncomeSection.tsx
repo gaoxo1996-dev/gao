@@ -80,28 +80,32 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
     <section aria-labelledby="income-section-heading" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Lương hàng tháng & Form thêm việc làm thêm / thưởng */}
       <div className="space-y-6 lg:col-span-5">
-        {/* Monthly Salary Card */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <div className="flex items-center gap-2.5">
-            <Wallet className="h-5 w-5 text-emerald-700" aria-hidden="true" />
-            <h2 id="income-section-heading" className="text-base font-bold text-slate-900">
-              Tiền lương hàng tháng
-            </h2>
+        {/* Monthly Salary Card — Meadow Sage */}
+        <div className="overflow-hidden rounded-2xl border border-[#CCE2D4] bg-white">
+          <div className="border-b border-[#DFF0E5] bg-[#EFF7F2] px-5 py-4 sm:px-6">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DDF0E4] text-[#245943]">
+                <Wallet className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h2 id="income-section-heading" className="text-base font-bold text-[#1A3528]">
+                Tiền lương hàng tháng
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-[#4C6859]">
+              Mọi số liệu bạn nhập sẽ tự động lưu ngay trên thiết bị.
+            </p>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            Mọi số liệu bạn nhập sẽ tự động lưu ngay trên thiết bị.
-          </p>
 
-          <div className="mt-4 space-y-4">
+          <div className="space-y-4 p-5 sm:p-6">
             <div>
               <div className="flex items-baseline justify-between">
                 <label
                   htmlFor="base-salary-input"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[#2E4237]"
                 >
                   Lương cứng hàng tháng (VND)
                 </label>
-                <span className="font-num text-xs font-semibold text-emerald-700">
+                <span className="font-num text-xs font-semibold text-[#1E5A3F]">
                   {formatVND(baseMonthlySalary)}
                 </span>
               </div>
@@ -116,15 +120,15 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                   const val = Math.max(0, Number(e.target.value) || 0);
                   onChangeBaseSalary(val);
                 }}
-                className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-[#D4DFD7] bg-white px-3.5 py-2 text-sm font-medium text-[#182820] focus:border-[#245943] focus:outline-none"
               />
             </div>
 
-            <div className="border-t border-slate-100 pt-4">
+            <div className="border-t border-[#EAF0E8] pt-4">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="override-salary-input"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[#2E4237]"
                 >
                   Điều chỉnh riêng cho {formatMonthFull(selectedMonth)}
                 </label>
@@ -132,7 +136,7 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onChangeMonthSalaryOverride(selectedMonth, undefined)}
-                    className="text-xs font-medium text-slate-500 underline hover:text-slate-800"
+                    className="text-xs font-medium text-[#55685E] underline hover:text-[#182820]"
                   >
                     Dùng mức mặc định
                   </button>
@@ -154,15 +158,15 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                     onChangeMonthSalaryOverride(selectedMonth, Math.max(0, Number(raw) || 0));
                   }
                 }}
-                className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-[#D4DFD7] bg-white px-3.5 py-2 text-sm text-[#182820] placeholder:text-[#899B91] focus:border-[#245943] focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Add Side Job or Bonus Form */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h3 className="text-base font-bold text-slate-900">
+        <div className="rounded-2xl border border-[#DCE4DA] bg-white p-5 sm:p-6">
+          <h3 className="text-base font-bold text-[#182820]">
             Thêm Việc làm thêm / Thưởng Tết &amp; Thưởng ngoài
           </h3>
 
@@ -170,15 +174,15 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
             {formError && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700"
+                className="rounded-xl border border-[#EBC4BC] bg-[#FDF2F0] px-3.5 py-2 text-xs font-medium text-[#9B3426]"
               >
                 {formError}
               </div>
             )}
 
             <div>
-              <span className="block text-xs font-semibold text-slate-700">Loại thu nhập</span>
-              <div className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1">
+              <span className="block text-xs font-semibold text-[#2E4237]">Loại thu nhập</span>
+              <div className="mt-1.5 grid grid-cols-3 gap-1.5 rounded-xl border border-[#E2E9E1] bg-[#F3F6F2] p-1">
                 {(['side_job', 'tet_bonus', 'other_bonus'] as IncomeCategory[]).map((cat) => (
                   <button
                     key={cat}
@@ -186,8 +190,10 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                     onClick={() => setCategory(cat)}
                     className={`min-h-[38px] rounded-lg px-2 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                       category === cat
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? cat === 'side_job'
+                          ? 'bg-[#E3F1F7] text-[#1D5D75] font-semibold'
+                          : 'bg-[#FAF0D5] text-[#855B15] font-semibold'
+                        : 'text-[#55685E] hover:text-[#182820]'
                     }`}
                   >
                     {cat === 'side_job'
@@ -201,7 +207,7 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
             </div>
 
             <div>
-              <label htmlFor="income-title" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="income-title" className="block text-xs font-semibold text-[#2E4237]">
                 Tên khoản thu
               </label>
               <input
@@ -216,7 +222,7 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                     ? 'Ví dụ: Thưởng Tết Dương / Âm lịch'
                     : 'Ví dụ: Thưởng dự án, Hoa hồng'
                 }
-                className="mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                className="mt-1.5 w-full min-h-[44px] rounded-xl border border-[#D4DFD7] bg-white px-3.5 py-2 text-sm text-[#182820] placeholder:text-[#899B91] focus:border-[#245943] focus:outline-none"
               />
             </div>
 
@@ -225,12 +231,12 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                 <div className="flex items-baseline justify-between gap-1">
                   <label
                     htmlFor="income-amount"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[#2E4237]"
                   >
                     Số tiền (VND)
                   </label>
                   {Number(amountInput.replace(/[^\d]/g, '')) > 0 && (
-                    <span className="font-num text-[11px] font-semibold text-emerald-700">
+                    <span className="font-num text-[11px] font-semibold text-[#225E44]">
                       {formatVND(Number(amountInput.replace(/[^\d]/g, '')))}
                     </span>
                   )}
@@ -244,13 +250,13 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value)}
                   placeholder="3000000"
-                  className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+                  className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-[#D4DFD7] bg-white px-3.5 py-2 text-sm text-[#182820] placeholder:text-[#899B91] focus:border-[#245943] focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="income-month"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[#2E4237]"
                 >
                   Tháng nhận
                 </label>
@@ -258,7 +264,7 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
                   id="income-month"
                   value={month}
                   onChange={(e) => setMonth(e.target.value)}
-                  className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                  className="font-num mt-1.5 w-full min-h-[44px] rounded-xl border border-[#D4DFD7] bg-white px-3 py-2 text-sm text-[#182820] focus:border-[#245943] focus:outline-none"
                 >
                   {monthOptions.map((opt) => (
                     <option key={opt} value={opt}>
@@ -270,12 +276,12 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
             </div>
 
             {category === 'side_job' && (
-              <label className="flex min-h-[40px] cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700">
+              <label className="flex min-h-[40px] cursor-pointer items-center gap-2.5 text-xs font-medium text-[#34493E]">
                 <input
                   type="checkbox"
                   checked={recurringMonthly}
                   onChange={(e) => setRecurringMonthly(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+                  className="h-4 w-4 rounded border-[#C6D4C9] text-[#245943] focus:ring-[#245943]"
                 />
                 <span>Lặp lại hàng tháng từ {formatMonthFull(month || selectedMonth)}</span>
               </label>
@@ -283,7 +289,7 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
 
             <button
               type="submit"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#245943] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1B4735]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Thêm vào thu nhập</span>
@@ -292,52 +298,54 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
         </div>
       </div>
 
-      {/* Right: Danh sách Việc làm thêm & Thưởng */}
+      {/* Right: Danh sách Việc làm thêm (River Stream) & Thưởng (Sunlit Marigold) */}
       <div className="space-y-6 lg:col-span-7">
-        {/* Side Jobs List */}
-        <div className="rounded-2xl border border-slate-200 bg-white">
-          <div className="flex items-center justify-between border-b border-slate-100 p-5 sm:p-6">
+        {/* Side Jobs List — Clear Stream Blue */}
+        <div className="overflow-hidden rounded-2xl border border-[#CEE1EC] bg-white">
+          <div className="flex items-center justify-between border-b border-[#DFECF4] bg-[#EFF6FA] p-5 sm:p-6">
             <div className="flex items-center gap-2.5">
-              <Briefcase className="h-5 w-5 text-sky-600" aria-hidden="true" />
-              <h3 className="text-base font-bold text-slate-900">Việc làm thêm</h3>
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DDEEF6] text-[#216982]">
+                <Briefcase className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold text-[#1A3442]">Việc làm thêm</h3>
             </div>
-            <span className="font-num text-xs font-semibold text-slate-500">
+            <span className="font-num text-xs font-semibold text-[#3C6678]">
               {sideJobs.length} khoản
             </span>
           </div>
 
           {sideJobs.length === 0 ? (
-            <p className="px-6 py-8 text-center text-sm text-slate-500">
+            <p className="px-6 py-8 text-center text-sm text-[#55685E]">
               Chưa có khoản thu nhập làm thêm nào.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-[#EAF1F5]">
               {sideJobs.map((item) => (
                 <li
                   key={item.id}
                   className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="truncate text-sm font-semibold text-[#182820]">{item.title}</p>
+                    <p className="mt-0.5 text-xs text-[#55685E]">
                       <span>{formatMonthFull(item.month)}</span>
                       {item.recurringMonthly && (
                         <>
                           <span aria-hidden="true"> · </span>
-                          <span className="font-medium text-sky-700">Lặp lại hàng tháng</span>
+                          <span className="font-medium text-[#216982]">Lặp lại hàng tháng</span>
                         </>
                       )}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-num text-sm font-bold text-emerald-700">
+                    <span className="font-num text-sm font-bold text-[#216982]">
                       +{formatVND(item.amount)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onDeleteExtraIncome(item)}
                       aria-label={`Xóa '${item.title}'`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#DCE4DA] text-[#5F7469] hover:border-[#EBC4BC] hover:bg-[#FDF2F0] hover:text-[#B84637]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -348,48 +356,50 @@ export const IncomeSection: React.FC<IncomeSectionProps> = ({
           )}
         </div>
 
-        {/* Tet & Other Bonuses List */}
-        <div className="rounded-2xl border border-slate-200 bg-white">
-          <div className="flex items-center justify-between border-b border-slate-100 p-5 sm:p-6">
+        {/* Tet & Other Bonuses List — Sunlit Honey */}
+        <div className="overflow-hidden rounded-2xl border border-[#E8DCB6] bg-white">
+          <div className="flex items-center justify-between border-b border-[#F0E6C8] bg-[#FBF7E9] p-5 sm:p-6">
             <div className="flex items-center gap-2.5">
-              <Gift className="h-5 w-5 text-amber-600" aria-hidden="true" />
-              <h3 className="text-base font-bold text-slate-900">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F4E7BE] text-[#946616]">
+                <Gift className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-bold text-[#3D2E10]">
                 Thưởng Tết &amp; Thưởng bên ngoài
               </h3>
             </div>
-            <span className="font-num text-xs font-semibold text-slate-500">
+            <span className="font-num text-xs font-semibold text-[#856222]">
               {bonuses.length} khoản
             </span>
           </div>
 
           {bonuses.length === 0 ? (
-            <p className="px-6 py-8 text-center text-sm text-slate-500">
+            <p className="px-6 py-8 text-center text-sm text-[#6B5733]">
               Chưa có khoản thưởng Tết hay thưởng ngoài nào.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-[#F3ECDA]">
               {bonuses.map((item) => (
                 <li
                   key={item.id}
                   className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="truncate text-sm font-semibold text-[#182820]">{item.title}</p>
+                    <p className="mt-0.5 text-xs text-[#6B5733]">
                       <span>{INCOME_CATEGORY_LABELS[item.category]}</span>
                       <span aria-hidden="true"> · </span>
                       <span>{formatMonthFull(item.month)}</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-num text-sm font-bold text-amber-700">
+                    <span className="font-num text-sm font-bold text-[#9A6B22]">
                       +{formatVND(item.amount)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onDeleteExtraIncome(item)}
                       aria-label={`Xóa '${item.title}'`}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8DDBE] text-[#7E6A46] hover:border-[#EBC4BC] hover:bg-[#FDF2F0] hover:text-[#B84637]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
