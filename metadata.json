@@ -1,0 +1,6 @@
+{
+  "name": "Sổ Nợ & Lương",
+  "description": "Ứng dụng tính lãi vay, theo dõi kỳ trả nợ, lương thưởng và việc làm thêm, lưu cục bộ và sao lưu Google Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
